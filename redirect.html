@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirigiendo...</title>
+    <style>
+        body { font-family: sans-serif; background-color: #003366; color: #fff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { text-align: center; }
+        a { color: #FF9900; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>Redirigiendo, por favor espera...</p>
+        <p id="fallback">Si no eres redirigido, <a id="link" href="#">haz clic aquí</a>.</p>
+    </div>
+
+    <script>
+        try {
+            // 1. Obtener la URL actual del navegador
+            const url = new URL(window.location.href);
+
+            // 2. Extraer el parámetro 'target' de la URL
+            const targetUrl = url.searchParams.get('target');
+
+            // 3. Si el parámetro 'target' existe, redirigir la ventana principal
+            if (targetUrl) {
+                document.getElementById('link').href = targetUrl; // Actualiza el enlace de fallback
+                window.top.location.href = targetUrl;
+            } else {
+                document.querySelector('.container').innerHTML = '<p>Error: No se ha especificado una URL de destino.</p>';
+            }
+        } catch (e) {
+            // Manejo de errores en caso de que algo falle
+            console.error("Error en la redirección:", e);
+            document.querySelector('.container').innerHTML = '<p>Ocurrió un error durante la redirección.</p>';
+        }
+    </script>
+</body>
+</html>
